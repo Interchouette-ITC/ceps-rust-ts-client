@@ -18,7 +18,7 @@ push tip docs          →  pages
 | Workflow                     | Trigger                                        | Role                                                          |
 | ---------------------------- | ---------------------------------------------- | ------------------------------------------------------------- |
 | `ci-test.yml`                | push / PR to `dev`, `main`                     | Lint, unit, NCTL live integration, MCP unit + live, CLI smoke |
-| `nightly-test.yml`           | cron `0 3 * * *` + `workflow_dispatch`         | Same gate + `cargo audit` + `make nodejs` + Vitest            |
+| `nightly-test.yml`           | cron `0 3 * * *` + `workflow_dispatch`         | Same gate + `cargo audit` + Binaryen 134 + `make nodejs` + Vitest |
 | `pages.yml`                  | push to `dev` + `workflow_dispatch`            | `make doc` → GitHub Pages (`docs/`)                           |
 | `hub-images-dev.yml`         | push `dev` + `workflow_dispatch`               | CLI + MCP images `:dev` → Hub + GHCR                          |
 | `hub-images-release.yml`     | stable Release published + `workflow_dispatch` | `:semver` `:latest` `:dev` (CLI + MCP)                        |
