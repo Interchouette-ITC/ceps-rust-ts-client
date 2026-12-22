@@ -1,13 +1,12 @@
 {
   "name": "ceps-client-wasm",
   "type": "module",
+  "collaborators": [
+    "Interchouette <contact@interchouette.net>"
+  ],
   "description": "wasm-bindgen CEP client for Node and browsers (same API as ceps-client; replaces per-CEP client-js).",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "SEE LICENSE IN ../LICENSE",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Interchouette-ITC/ceps-rust-ts-client"
-  },
   "files": [
     "ceps_client_wasm_bg.wasm",
     "ceps_client_wasm.js",

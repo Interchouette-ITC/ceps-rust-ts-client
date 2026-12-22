@@ -32,5 +32,15 @@ gloo-utils = { version = "0.3", default-features = false, features = ["serde"] }
 [dev-dependencies]
 wasm-bindgen-test = "0.3"
 
+# wasm-opt -all emits modules Node rejects (`unknown import kind 0x7f`).
+# Enable only the features rustc needs (same set as casper-rust-wasm-sdk 2.2.4).
 [package.metadata.wasm-pack.profile.release]
-wasm-opt = ["-O", "-all"]
+wasm-opt = [
+  "-O",
+  "--enable-bulk-memory",
+  "--enable-bulk-memory-opt",
+  "--enable-nontrapping-float-to-int",
+  "--enable-sign-ext",
+  "--enable-mutable-globals",
+  "--enable-reference-types",
+]

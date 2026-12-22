@@ -139,13 +139,13 @@ export class CEP85Client {
      */
     SSEUrl(): string | undefined;
     /**
-     * Balance for account + token id.
-     */
-    balanceOf(account: string, id: string): Promise<string>;
-    /**
      * Batch balances as JSON string array.
      */
     balanceOfBatch(accounts: string[], ids: string[]): Promise<string>;
+    /**
+     * Balance for account + token id.
+     */
+    balanceOf(account: string, id: string): Promise<string>;
     /**
      * Collect SSE processed frames and decode CES for the bound contract.
      */
@@ -352,6 +352,12 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_cep18client_free: (a: number, b: number) => void;
+    readonly __wbg_cep78client_free: (a: number, b: number) => void;
+    readonly __wbg_cep85client_free: (a: number, b: number) => void;
+    readonly __wbg_cep95client_free: (a: number, b: number) => void;
+    readonly __wbg_intounderlyingbytesource_free: (a: number, b: number) => void;
+    readonly __wbg_intounderlyingsink_free: (a: number, b: number) => void;
+    readonly __wbg_intounderlyingsource_free: (a: number, b: number) => void;
     readonly cep18SchemaJson: () => [number, number];
     readonly cep18client_SSEUrl: (a: number) => [number, number];
     readonly cep18client_balanceOf: (a: number, b: number, c: number) => any;
@@ -368,6 +374,7 @@ export interface InitOutput {
     readonly cep18client_symbol: (a: number) => any;
     readonly cep18client_waitTransaction: (a: number, b: number, c: number, d: number, e: bigint) => any;
     readonly cep78SchemaJson: () => [number, number];
+    readonly cep78client_SSEUrl: (a: number) => [number, number];
     readonly cep78client_balanceOf: (a: number, b: number, c: number) => any;
     readonly cep78client_collectCESEvents: (a: number, b: number, c: number, d: number, e: number, f: bigint) => any;
     readonly cep78client_collectionName: (a: number) => any;
@@ -376,8 +383,11 @@ export interface InitOutput {
     readonly cep78client_ownershipMode: (a: number) => any;
     readonly cep78client_parseCES: (a: number, b: number, c: number) => any;
     readonly cep78client_putTransaction: (a: number, b: number, c: number, d: number, e: number, f: bigint) => any;
+    readonly cep78client_rpcUrl: (a: number) => [number, number];
+    readonly cep78client_setContractHash: (a: number, b: number, c: number, d: number, e: number) => [number, number];
     readonly cep78client_waitTransaction: (a: number, b: number, c: number, d: number, e: bigint) => any;
     readonly cep85SchemaJson: () => [number, number];
+    readonly cep85client_SSEUrl: (a: number) => [number, number];
     readonly cep85client_balanceOf: (a: number, b: number, c: number, d: number, e: number) => any;
     readonly cep85client_balanceOfBatch: (a: number, b: number, c: number, d: number, e: number) => any;
     readonly cep85client_collectCESEvents: (a: number, b: number, c: number, d: number, e: number, f: bigint) => any;
@@ -389,7 +399,9 @@ export interface InitOutput {
     readonly cep85client_numberOfMintedTokens: (a: number) => any;
     readonly cep85client_parseCES: (a: number, b: number, c: number) => any;
     readonly cep85client_putTransaction: (a: number, b: number, c: number, d: number, e: number, f: bigint) => any;
+    readonly cep85client_rpcUrl: (a: number) => [number, number];
     readonly cep85client_securityBadge: (a: number, b: number, c: number) => any;
+    readonly cep85client_setContractHash: (a: number, b: number, c: number, d: number, e: number) => [number, number];
     readonly cep85client_supplyOfBatch: (a: number, b: number, c: number) => any;
     readonly cep85client_totalFungibleSupply: (a: number, b: number, c: number) => any;
     readonly cep85client_totalSupplyOfBatch: (a: number, b: number, c: number) => any;
@@ -397,6 +409,7 @@ export interface InitOutput {
     readonly cep85client_transferFilterMethod: (a: number) => any;
     readonly cep85client_waitTransaction: (a: number, b: number, c: number, d: number, e: bigint) => any;
     readonly cep95SchemaJson: () => [number, number];
+    readonly cep95client_SSEUrl: (a: number) => [number, number];
     readonly cep95client_balanceOf: (a: number, b: number, c: number) => any;
     readonly cep95client_collectCESEvents: (a: number, b: number, c: number, d: number, e: number, f: bigint) => any;
     readonly cep95client_getOwner: (a: number) => any;
@@ -406,26 +419,11 @@ export interface InitOutput {
     readonly cep95client_ownerOf: (a: number, b: number, c: number) => any;
     readonly cep95client_parseCES: (a: number, b: number, c: number) => any;
     readonly cep95client_putTransaction: (a: number, b: number, c: number, d: number, e: number, f: bigint) => any;
+    readonly cep95client_rpcUrl: (a: number) => [number, number];
+    readonly cep95client_setContractHash: (a: number, b: number, c: number, d: number, e: number) => [number, number];
     readonly cep95client_symbol: (a: number) => any;
     readonly cep95client_transferOwnership: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => any;
     readonly cep95client_waitTransaction: (a: number, b: number, c: number, d: number, e: bigint) => any;
-    readonly schemaJson: (a: number, b: number) => [number, number, number, number];
-    readonly supportedCeps: () => [number, number, number];
-    readonly cep78client_SSEUrl: (a: number) => [number, number];
-    readonly cep85client_SSEUrl: (a: number) => [number, number];
-    readonly cep95client_SSEUrl: (a: number) => [number, number];
-    readonly cep78client_rpcUrl: (a: number) => [number, number];
-    readonly cep85client_rpcUrl: (a: number) => [number, number];
-    readonly cep95client_rpcUrl: (a: number) => [number, number];
-    readonly cep78client_setContractHash: (a: number, b: number, c: number, d: number, e: number) => [number, number];
-    readonly __wbg_cep78client_free: (a: number, b: number) => void;
-    readonly cep85client_setContractHash: (a: number, b: number, c: number, d: number, e: number) => [number, number];
-    readonly __wbg_cep85client_free: (a: number, b: number) => void;
-    readonly cep95client_setContractHash: (a: number, b: number, c: number, d: number, e: number) => [number, number];
-    readonly __wbg_cep95client_free: (a: number, b: number) => void;
-    readonly __wbg_intounderlyingbytesource_free: (a: number, b: number) => void;
-    readonly __wbg_intounderlyingsink_free: (a: number, b: number) => void;
-    readonly __wbg_intounderlyingsource_free: (a: number, b: number) => void;
     readonly intounderlyingbytesource_autoAllocateChunkSize: (a: number) => number;
     readonly intounderlyingbytesource_cancel: (a: number) => void;
     readonly intounderlyingbytesource_pull: (a: number, b: any) => any;
@@ -436,16 +434,20 @@ export interface InitOutput {
     readonly intounderlyingsink_write: (a: number, b: any) => any;
     readonly intounderlyingsource_cancel: (a: number) => void;
     readonly intounderlyingsource_pull: (a: number, b: any) => any;
-    readonly wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue__core_7a2330d63e03cc2c___result__Result_____wasm_bindgen_fcdb2a1b1112ab01___JsError___true_: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
-    readonly wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue______true_: (a: number, b: number, c: any) => void;
+    readonly schemaJson: (a: number, b: number) => [number, number, number, number];
+    readonly supportedCeps: () => [number, number, number];
+    readonly wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
+    readonly wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue__core_ce05e33763ada8c7___result__Result_____wasm_bindgen_70807bbc44e221b___JsError___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue______true_: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_70807bbc44e221b___convert__closures_____invoke_______true_: (a: number, b: number) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
     readonly __wbindgen_exn_store: (a: number) => void;
     readonly __externref_table_alloc: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_destroy_closure: (a: number, b: number) => void;
-    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+    readonly __externref_drop_slice: (a: number, b: number) => void;
     readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }

@@ -31,7 +31,7 @@ schema = []
 
 [dependencies]
 casper-rust-wasm-sdk = { workspace = true, optional = true }
-casper-types = { version = "7.1.1", default-features = false, optional = true }
+casper-types = { version = "8.0.0", default-features = false, optional = true }
 thiserror = { workspace = true, optional = true }
 serde.workspace = true
 serde_json.workspace = true
@@ -49,7 +49,7 @@ reqwest = { version = "0.13", default-features = false, features = [
 [dev-dependencies]
 tokio.workspace = true
 casper-rust-wasm-sdk.workspace = true
-casper-types = { version = "7.1.1", default-features = false }
+casper-types = { version = "8.0.0", default-features = false }
 
 [[example]]
 name = "cep18_install"
