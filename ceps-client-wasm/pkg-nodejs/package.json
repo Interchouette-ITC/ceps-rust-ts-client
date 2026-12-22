@@ -4,7 +4,7 @@
     "Interchouette <contact@interchouette.net>"
   ],
   "description": "wasm-bindgen CEP client for Node and browsers (same API as ceps-client; replaces per-CEP client-js).",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "SEE LICENSE IN ../LICENSE",
   "files": [
     "ceps_client_wasm_bg.wasm",
