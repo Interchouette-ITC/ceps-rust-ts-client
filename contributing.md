@@ -38,7 +38,7 @@ SSH only (`git@github.com:…`). Day-to-day: `git push origin`.
 
 ## SDK pin
 
-Git dependency on [`casper-rust-wasm-sdk`](https://github.com/casper-ecosystem/casper-rust-wasm-sdk) (`branch = "dev"`) with features `transaction`, `contract`, `helpers`, `watcher`, `SSE` (see root `Cargo.toml` and [sdk.md](sdk.md)).
+Git dependency on [`casper-rust-wasm-sdk`](https://github.com/casper-ecosystem/casper-rust-wasm-sdk) (`branch = "2.2.4"`) with features `transaction`, `contract`, `helpers`, `watcher`, `SSE` (see root `Cargo.toml` and [sdk.md](sdk.md)).
 
 CI uses the same git pin via Cargo; `[patch.crates-io]` in this workspace stays aligned with that SDK line.
 

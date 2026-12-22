@@ -7,7 +7,7 @@ This workspace depends on [`casper-rust-wasm-sdk`](https://github.com/casper-eco
 Enabled in root [`Cargo.toml`](../Cargo.toml):
 
 ```toml
-casper-rust-wasm-sdk = { git = "https://github.com/casper-ecosystem/casper-rust-wasm-sdk", branch = "dev", default-features = false, features = [
+casper-rust-wasm-sdk = { git = "https://github.com/casper-ecosystem/casper-rust-wasm-sdk", branch = "2.2.4", default-features = false, features = [
   "transaction",
   "contract",
   "helpers",
@@ -24,7 +24,7 @@ For a local SDK checkout during tip work, override with a Cargo `[patch]` pointi
 
 ## CI / release
 
-Cargo fetches the git dep at branch **`dev`**. Bump that ref when you upgrade the SDK (see [ci.md](ci.md)).
+Cargo fetches the git dep at branch **`2.2.4`**. Bump that ref when you upgrade the SDK (see [ci.md](ci.md)).
 
 Release artefacts (CLI binary, `ceps-client-wasm` packs) build against that pin. The Docker image ships only the stripped `ceps-client-cli` binary.
 

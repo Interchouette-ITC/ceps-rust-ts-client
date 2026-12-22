@@ -37,7 +37,7 @@ make web-schema      # → ceps-client-wasm/pkg-schema
 make schema-check    # feature matrix + lean .d.ts assert
 ```
 
-Schema-only packs export `schemaJson("cep18")`, `supportedCeps()`, and `cep18SchemaJson()` … `cep95SchemaJson()` — not `CEP18Client` / RPC helpers.
+Schema-only packs export `schemaJson("cep18")`, `supportedCeps()`, and `cep18SchemaJson()` ... `cep95SchemaJson()`, not `CEP18Client` / RPC helpers.
 
 ```js
 import { cep18SchemaJson, schemaJson } from "ceps-client-wasm";
@@ -63,7 +63,7 @@ const name = await client.name();
 const bal = await client.balanceOf("account-hash-…");
 ```
 
-Install returns JSON `{ transactionHash, hasExecutionResult }`. See the README **WASM packs** section for a short overview.
+Install returns JSON `{ transactionHash, hasExecutionResult }`. If put succeeds and wait then fails, the error text includes the submitted `transactionHash` so the caller can wait on that hash instead of installing again. See the README **WASM packs** section for a short overview.
 
 ## Vitest
 
