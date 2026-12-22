@@ -10,7 +10,7 @@ default-members = ["ceps-client-cli", "ceps-client"]
 resolver = "2"
 
 [workspace.package]
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 authors = ["Interchouette <contact@interchouette.net>"]
 readme = "README.md"

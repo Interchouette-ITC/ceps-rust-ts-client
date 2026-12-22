@@ -109,7 +109,7 @@ Demo tip WASMs are **copied** from each ITC tip’s `tests/wasm/` (`make wasm-fr
 
 ## Same-day stable cut
 
-1. Confirm `[workspace.package] version` (currently `1.0.0`).
+1. Confirm `[workspace.package] version` (currently `1.0.2`).
 2. Fill Hub/GHCR secrets on the **ITC** repo; ensure the PAT can push GHCR namespaces.
 3. Push to `origin` `dev` (triggers `:dev` images once Hub/GHCR auth works).
-4. Create GitHub Release **`v1.0.0`** (not prerelease) on that commit → stable assets + Hub/GHCR `:1.0.0` `:latest` `:dev`.
+4. Create GitHub Release **`v1.0.2`** (not prerelease) on that commit → stable assets + Hub/GHCR `:1.0.2` `:latest` `:dev`.
