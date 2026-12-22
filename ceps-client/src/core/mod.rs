@@ -488,10 +488,15 @@ impl CEPClient {
         if !tx.put || !tx.wait {
             return Ok(result);
         }
-        let _event = self
+        let event = self
             .wait_transaction(&result.transaction_hash, tx.wait_timeout_ms)
-            .await?;
-        let event = _event;
+            .await
+            .map_err(|err| {
+                CEPError::WaitFailed(format!(
+                    "{err}; submitted transaction {}",
+                    result.transaction_hash
+                ))
+            })?;
         let tx_hash = TransactionHash::new(&result.transaction_hash)
             .map_err(|e| CEPError::InvalidHash(format!("transaction hash: {e}")))?;
 
@@ -824,6 +829,22 @@ mod tests {
         assert!(
             err.to_string().to_lowercase().contains("sse"),
             "unexpected error: {err}"
+        );
+    }
+
+    #[tokio::test]
+    async fn maybe_wait_error_keeps_submitted_hash() {
+        let core = CEPClient::new("http://127.0.0.1:11101", None, None, None).unwrap();
+        let tx = TransactionParams::new("pem", "1");
+        let hash = "abc123submitted";
+        let result = CallResult::new(hash, serde_json::json!({}));
+        let err = core
+            .maybe_wait(&tx, result)
+            .await
+            .expect_err("wait must fail without SSE");
+        assert!(
+            err.to_string().contains(hash),
+            "wait error must keep submitted hash: {err}"
         );
     }
 

@@ -1629,17 +1629,17 @@ function __wbg_get_imports() {
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1204, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1205, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue__core_ce05e33763ada8c7___result__Result_____wasm_bindgen_70807bbc44e221b___JsError___true_);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 746, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 747, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 709, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 710, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_70807bbc44e221b___convert__closures_____invoke_______true_);
             return ret;
         },
@@ -2020,13 +2020,44 @@ function initSync(module) {
     return __wbg_finalize_init(instance, module);
 }
 
+function __wbg_init_input_key(module_or_path) {
+    if (module_or_path !== undefined) {
+        if (Object.getPrototypeOf(module_or_path) === Object.prototype) {
+            ({module_or_path} = module_or_path)
+        }
+    }
+    if (module_or_path === undefined) {
+        return 'url:' + new URL('ceps_client_wasm_bg.wasm', import.meta.url).href;
+    }
+    if (typeof module_or_path === 'string') {
+        return 'url:' + new URL(module_or_path, import.meta.url).href;
+    }
+    if (typeof URL === 'function' && module_or_path instanceof URL) {
+        return 'url:' + module_or_path.href;
+    }
+    if (typeof Request === 'function' && module_or_path instanceof Request) {
+        return 'url:' + module_or_path.url;
+    }
+    return module_or_path;
+}
+
 let __wbg_init_promise;
+let __wbg_init_pending_key;
 async function __wbg_init(module_or_path) {
     if (wasm !== undefined) return wasm;
-    if (__wbg_init_promise === undefined) {
-        __wbg_init_promise = __wbg_init_once(module_or_path);
-        __wbg_init_promise.catch(() => { __wbg_init_promise = undefined; });
+    const key = __wbg_init_input_key(module_or_path);
+    if (__wbg_init_promise !== undefined) {
+        if (key !== __wbg_init_pending_key) {
+            throw new Error('WASM initialization already in progress with a different module');
+        }
+        return __wbg_init_promise;
     }
+    __wbg_init_pending_key = key;
+    __wbg_init_promise = __wbg_init_once(module_or_path);
+    __wbg_init_promise.catch(() => {
+        __wbg_init_promise = undefined;
+        __wbg_init_pending_key = undefined;
+    });
     return __wbg_init_promise;
 }
 
