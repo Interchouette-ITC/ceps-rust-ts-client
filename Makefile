@@ -224,6 +224,7 @@ pack: web nodejs
 
 web: prepare
 	cd $(WASM_CRATE) && wasm-pack build --target web --release --out-dir $(WEB_OUT_DIR) $(CURRENT_DIR)
+	node $(WASM_CRATE)/patch-web-init.mjs $(WASM_CRATE)/$(WEB_OUT_DIR)/ceps_client_wasm.js
 	@cp -f "$(ROOT)/README.md" "$(WASM_CRATE)/$(WEB_OUT_DIR)/README.md"
 
 nodejs: prepare
@@ -233,6 +234,7 @@ nodejs: prepare
 web-schema: prepare
 	cd $(WASM_CRATE) && wasm-pack build --target web --release --out-dir pkg-schema \
 		-- --no-default-features --features schema
+	node $(WASM_CRATE)/patch-web-init.mjs $(WASM_CRATE)/pkg-schema/ceps_client_wasm.js
 	@cp -f "$(ROOT)/README.md" "$(WASM_CRATE)/pkg-schema/README.md"
 
 nodejs-schema: prepare

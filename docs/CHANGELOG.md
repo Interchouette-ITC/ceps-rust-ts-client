@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Rename MCP crate, binary, release asset, and Hub/GHCR image from `ceps-client-mcp` to `ceps-rust-ts-client-mcp` (product name).
+- Pin `casper-rust-wasm-sdk` to branch `2.2.4`, `casper-types` to casper-node tag `v2.2.4` (crate 8.0.0), and `casper-client` to `v2.2.4`.
+- After a successful put, wait failures keep the submitted transaction hash in the error.
+- Browser WASM init rejects a second overlapping call that supplies a different module.
 
 ## 1.0.0
 

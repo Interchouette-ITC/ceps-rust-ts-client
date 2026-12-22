@@ -98,7 +98,7 @@ NCTL live CI also mounts `assets/{users,faucet}` and exports `SECRET_KEY_USER_1`
 
 | Dependency | CI source                                          | Ref                              |
 | ---------- | -------------------------------------------------- | -------------------------------- |
-| SDK        | Cargo git: `casper-ecosystem/casper-rust-wasm-sdk` | branch `dev` (root `Cargo.toml`) |
+| SDK        | Cargo git: `casper-ecosystem/casper-rust-wasm-sdk` | branch `2.2.4` (root `Cargo.toml`) |
 | CEP-18 tip | `Interchouette-ITC/cep-18`                         | `ceps-client-test`               |
 | CEP-78 tip | `Interchouette-ITC/cep-78-enhanced-nft`            | `ceps-client-test`               |
 | CEP-85 tip | `Interchouette-ITC/cep-85`                         | `ceps-client-test`               |

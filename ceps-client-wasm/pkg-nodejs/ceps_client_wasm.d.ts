@@ -139,13 +139,13 @@ export class CEP85Client {
      */
     SSEUrl(): string | undefined;
     /**
-     * Balance for account + token id.
-     */
-    balanceOf(account: string, id: string): Promise<string>;
-    /**
      * Batch balances as JSON string array.
      */
     balanceOfBatch(accounts: string[], ids: string[]): Promise<string>;
+    /**
+     * Balance for account + token id.
+     */
+    balanceOf(account: string, id: string): Promise<string>;
     /**
      * Collect SSE processed frames and decode CES for the bound contract.
      */

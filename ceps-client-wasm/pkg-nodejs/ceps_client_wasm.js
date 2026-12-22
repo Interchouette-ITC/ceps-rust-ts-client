@@ -62,9 +62,11 @@ class CEP18Client {
      * @returns {Promise<string>}
      */
     collectCESEvents(event_names, max_transactions, timeout_ms) {
+        const val2 = +(isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0);
+        const val3 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passArrayJsValueToWasm0(event_names, wasm.__wbindgen_malloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep18client_collectCESEvents(this.__wbg_ptr, ptr0, len0, isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep18client_collectCESEvents(this.__wbg_ptr, ptr0, len0, val2, !isLikeNone(timeout_ms), val3);
         return ret;
     }
     /**
@@ -74,7 +76,7 @@ class CEP18Client {
      * @param {number} decimals
      * @param {string} total_supply
      * @param {number | null | undefined} events_mode
-     * @param {Uint8Array} wasm
+     * @param {Uint8Array} wasm2
      * @param {string | null | undefined} secret_key_pem
      * @param {string} payment_amount
      * @param {boolean | null} [wait]
@@ -82,20 +84,33 @@ class CEP18Client {
      * @param {string | null} [initiator_addr]
      * @returns {Promise<string>}
      */
-    install(name, symbol, decimals, total_supply, events_mode, wasm, secret_key_pem, payment_amount, wait, make_only, initiator_addr) {
-        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ptr1 = passStringToWasm0(symbol, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len1 = WASM_VECTOR_LEN;
-        const ptr2 = passStringToWasm0(total_supply, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len2 = WASM_VECTOR_LEN;
-        var ptr3 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len3 = WASM_VECTOR_LEN;
-        const ptr4 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len4 = WASM_VECTOR_LEN;
-        var ptr5 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len5 = WASM_VECTOR_LEN;
-        const ret = wasm.cep18client_install(this.__wbg_ptr, ptr0, len0, ptr1, len1, decimals, ptr2, len2, isLikeNone(events_mode) ? 0xFFFFFF : events_mode, wasm, ptr3, len3, ptr4, len4, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, isLikeNone(make_only) ? 0xFFFFFF : make_only ? 1 : 0, ptr5, len5);
+    install(name, symbol, decimals, total_supply, events_mode, wasm2, secret_key_pem, payment_amount, wait, make_only, initiator_addr) {
+        const val7 = +decimals;
+        const val8 = +(isLikeNone(events_mode) ? 0xFFFFFF : events_mode);
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5;
+        try {
+            ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(symbol, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(total_supply, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+            ptr4 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len4 = WASM_VECTOR_LEN;
+            ptr5 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len5 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr5) { wasm.__wbindgen_free(ptr5, len5 * 1, 1); }
+            if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep18client_install(this.__wbg_ptr, ptr0, len0, ptr1, len1, val7, ptr2, len2, val8, wasm2, ptr3, len3, ptr4, len4, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, isLikeNone(make_only) ? 0xFFFFFF : make_only ? 1 : 0, ptr5, len5);
         return ret;
     }
     /**
@@ -114,13 +129,22 @@ class CEP18Client {
      * @param {number | null} [verbosity]
      */
     constructor(rpc_url, sse_url, chain_name, verbosity) {
-        const ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
-        var ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len2 = WASM_VECTOR_LEN;
-        const ret = wasm.cep18client_new(ptr0, len0, ptr1, len1, ptr2, len2, isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        const val4 = +(isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        let ptr0, len0, ptr1, len1, ptr2, len2;
+        try {
+            ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep18client_new(ptr0, len0, ptr1, len1, ptr2, len2, val4);
         if (ret[2]) {
             throw takeFromExternrefTable0(ret[1]);
         }
@@ -147,9 +171,10 @@ class CEP18Client {
      * @returns {Promise<string>}
      */
     putTransaction(transaction_json, wait, wait_timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms));
         const ptr0 = passStringToWasm0(transaction_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep18client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms);
+        const ret = wasm.cep18client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), val2);
         return ret;
     }
     /**
@@ -185,10 +210,17 @@ class CEP18Client {
      * @param {string | null} [package_hash]
      */
     setContractHash(contract_hash, package_hash) {
-        const ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
         const ret = wasm.cep18client_setContractHash(this.__wbg_ptr, ptr0, len0, ptr1, len1);
         if (ret[1]) {
             throw takeFromExternrefTable0(ret[0]);
@@ -209,9 +241,10 @@ class CEP18Client {
      * @returns {Promise<string>}
      */
     waitTransaction(transaction_hash, timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passStringToWasm0(transaction_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep18client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep18client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), val2);
         return ret;
     }
 }
@@ -264,9 +297,11 @@ class CEP78Client {
      * @returns {Promise<string>}
      */
     collectCESEvents(event_names, max_transactions, timeout_ms) {
+        const val2 = +(isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0);
+        const val3 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passArrayJsValueToWasm0(event_names, wasm.__wbindgen_malloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep78client_collectCESEvents(this.__wbg_ptr, ptr0, len0, isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep78client_collectCESEvents(this.__wbg_ptr, ptr0, len0, val2, !isLikeNone(timeout_ms), val3);
         return ret;
     }
     /**
@@ -283,7 +318,7 @@ class CEP78Client {
      * @param {string} collection_symbol
      * @param {bigint} total_token_supply
      * @param {number | null | undefined} events_mode
-     * @param {Uint8Array} wasm
+     * @param {Uint8Array} wasm2
      * @param {string | null | undefined} secret_key_pem
      * @param {string} payment_amount
      * @param {boolean | null} [wait]
@@ -291,18 +326,30 @@ class CEP78Client {
      * @param {string | null} [initiator_addr]
      * @returns {Promise<string>}
      */
-    install(collection_name, collection_symbol, total_token_supply, events_mode, wasm, secret_key_pem, payment_amount, wait, make_only, initiator_addr) {
-        const ptr0 = passStringToWasm0(collection_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ptr1 = passStringToWasm0(collection_symbol, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len1 = WASM_VECTOR_LEN;
-        var ptr2 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len2 = WASM_VECTOR_LEN;
-        const ptr3 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len3 = WASM_VECTOR_LEN;
-        var ptr4 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len4 = WASM_VECTOR_LEN;
-        const ret = wasm.cep78client_install(this.__wbg_ptr, ptr0, len0, ptr1, len1, total_token_supply, isLikeNone(events_mode) ? 0xFFFFFF : events_mode, wasm, ptr2, len2, ptr3, len3, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, isLikeNone(make_only) ? 0xFFFFFF : make_only ? 1 : 0, ptr4, len4);
+    install(collection_name, collection_symbol, total_token_supply, events_mode, wasm2, secret_key_pem, payment_amount, wait, make_only, initiator_addr) {
+        const val6 = BigInt.asIntN(64, total_token_supply);
+        const val7 = +(isLikeNone(events_mode) ? 0xFFFFFF : events_mode);
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4;
+        try {
+            ptr0 = passStringToWasm0(collection_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(collection_symbol, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+            ptr4 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len4 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep78client_install(this.__wbg_ptr, ptr0, len0, ptr1, len1, val6, val7, wasm2, ptr2, len2, ptr3, len3, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, isLikeNone(make_only) ? 0xFFFFFF : make_only ? 1 : 0, ptr4, len4);
         return ret;
     }
     /**
@@ -313,13 +360,22 @@ class CEP78Client {
      * @param {number | null} [verbosity]
      */
     constructor(rpc_url, sse_url, chain_name, verbosity) {
-        const ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
-        var ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len2 = WASM_VECTOR_LEN;
-        const ret = wasm.cep78client_new(ptr0, len0, ptr1, len1, ptr2, len2, isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        const val4 = +(isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        let ptr0, len0, ptr1, len1, ptr2, len2;
+        try {
+            ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep78client_new(ptr0, len0, ptr1, len1, ptr2, len2, val4);
         if (ret[2]) {
             throw takeFromExternrefTable0(ret[1]);
         }
@@ -354,9 +410,10 @@ class CEP78Client {
      * @returns {Promise<string>}
      */
     putTransaction(transaction_json, wait, wait_timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms));
         const ptr0 = passStringToWasm0(transaction_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep78client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms);
+        const ret = wasm.cep78client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), val2);
         return ret;
     }
     /**
@@ -381,10 +438,17 @@ class CEP78Client {
      * @param {string | null} [package_hash]
      */
     setContractHash(contract_hash, package_hash) {
-        const ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
         const ret = wasm.cep78client_setContractHash(this.__wbg_ptr, ptr0, len0, ptr1, len1);
         if (ret[1]) {
             throw takeFromExternrefTable0(ret[0]);
@@ -397,9 +461,10 @@ class CEP78Client {
      * @returns {Promise<string>}
      */
     waitTransaction(transaction_hash, timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passStringToWasm0(transaction_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep78client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep78client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), val2);
         return ret;
     }
 }
@@ -434,31 +499,45 @@ class CEP85Client {
         return v1;
     }
     /**
-     * Balance for account + token id.
-     * @param {string} account
-     * @param {string} id
-     * @returns {Promise<string>}
-     */
-    balanceOf(account, id) {
-        const ptr0 = passStringToWasm0(account, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ptr1 = passStringToWasm0(id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len1 = WASM_VECTOR_LEN;
-        const ret = wasm.cep85client_balanceOf(this.__wbg_ptr, ptr0, len0, ptr1, len1);
-        return ret;
-    }
-    /**
      * Batch balances as JSON string array.
      * @param {string[]} accounts
      * @param {string[]} ids
      * @returns {Promise<string>}
      */
     balanceOfBatch(accounts, ids) {
-        const ptr0 = passArrayJsValueToWasm0(accounts, wasm.__wbindgen_malloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ptr1 = passArrayJsValueToWasm0(ids, wasm.__wbindgen_malloc);
-        const len1 = WASM_VECTOR_LEN;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passArrayJsValueToWasm0(accounts, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passArrayJsValueToWasm0(ids, wasm.__wbindgen_malloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__externref_drop_slice(ptr1, len1); wasm.__wbindgen_free(ptr1, len1 * 4, 4); }
+            if (ptr0) { wasm.__externref_drop_slice(ptr0, len0); wasm.__wbindgen_free(ptr0, len0 * 4, 4); }
+            throw e;
+        }
         const ret = wasm.cep85client_balanceOfBatch(this.__wbg_ptr, ptr0, len0, ptr1, len1);
+        return ret;
+    }
+    /**
+     * Balance for account + token id.
+     * @param {string} account
+     * @param {string} id
+     * @returns {Promise<string>}
+     */
+    balanceOf(account, id) {
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(account, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep85client_balanceOf(this.__wbg_ptr, ptr0, len0, ptr1, len1);
         return ret;
     }
     /**
@@ -469,9 +548,11 @@ class CEP85Client {
      * @returns {Promise<string>}
      */
     collectCESEvents(event_names, max_transactions, timeout_ms) {
+        const val2 = +(isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0);
+        const val3 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passArrayJsValueToWasm0(event_names, wasm.__wbindgen_malloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep85client_collectCESEvents(this.__wbg_ptr, ptr0, len0, isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep85client_collectCESEvents(this.__wbg_ptr, ptr0, len0, val2, !isLikeNone(timeout_ms), val3);
         return ret;
     }
     /**
@@ -502,11 +583,11 @@ class CEP85Client {
      * Install from a JSON object (`name`, `uri`, `payment_amount`, optional events/burn/filter
      * and tx fields) plus contract WASM bytes.
      * @param {any} args
-     * @param {Uint8Array} wasm
+     * @param {Uint8Array} wasm2
      * @returns {Promise<string>}
      */
-    install(args, wasm) {
-        const ret = wasm.cep85client_install(this.__wbg_ptr, args, wasm);
+    install(args, wasm2) {
+        const ret = wasm.cep85client_install(this.__wbg_ptr, args, wasm2);
         return ret;
     }
     /**
@@ -517,13 +598,22 @@ class CEP85Client {
      * @param {number | null} [verbosity]
      */
     constructor(rpc_url, sse_url, chain_name, verbosity) {
-        const ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
-        var ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len2 = WASM_VECTOR_LEN;
-        const ret = wasm.cep85client_new(ptr0, len0, ptr1, len1, ptr2, len2, isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        const val4 = +(isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        let ptr0, len0, ptr1, len1, ptr2, len2;
+        try {
+            ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep85client_new(ptr0, len0, ptr1, len1, ptr2, len2, val4);
         if (ret[2]) {
             throw takeFromExternrefTable0(ret[1]);
         }
@@ -558,9 +648,10 @@ class CEP85Client {
      * @returns {Promise<string>}
      */
     putTransaction(transaction_json, wait, wait_timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms));
         const ptr0 = passStringToWasm0(transaction_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep85client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms);
+        const ret = wasm.cep85client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), val2);
         return ret;
     }
     /**
@@ -596,10 +687,17 @@ class CEP85Client {
      * @param {string | null} [package_hash]
      */
     setContractHash(contract_hash, package_hash) {
-        const ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
         const ret = wasm.cep85client_setContractHash(this.__wbg_ptr, ptr0, len0, ptr1, len1);
         if (ret[1]) {
             throw takeFromExternrefTable0(ret[0]);
@@ -661,9 +759,10 @@ class CEP85Client {
      * @returns {Promise<string>}
      */
     waitTransaction(transaction_hash, timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passStringToWasm0(transaction_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep85client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep85client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), val2);
         return ret;
     }
 }
@@ -716,9 +815,11 @@ class CEP95Client {
      * @returns {Promise<string>}
      */
     collectCESEvents(event_names, max_transactions, timeout_ms) {
+        const val2 = +(isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0);
+        const val3 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passArrayJsValueToWasm0(event_names, wasm.__wbindgen_malloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep95client_collectCESEvents(this.__wbg_ptr, ptr0, len0, isLikeNone(max_transactions) ? Number.MAX_SAFE_INTEGER : (max_transactions) >>> 0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep95client_collectCESEvents(this.__wbg_ptr, ptr0, len0, val2, !isLikeNone(timeout_ms), val3);
         return ret;
     }
     /**
@@ -734,7 +835,7 @@ class CEP95Client {
      * @param {string} name
      * @param {string} symbol
      * @param {string} package_hash_key_name
-     * @param {Uint8Array} wasm
+     * @param {Uint8Array} wasm2
      * @param {string | null | undefined} secret_key_pem
      * @param {string} payment_amount
      * @param {boolean | null} [wait]
@@ -742,20 +843,31 @@ class CEP95Client {
      * @param {string | null} [initiator_addr]
      * @returns {Promise<string>}
      */
-    install(name, symbol, package_hash_key_name, wasm, secret_key_pem, payment_amount, wait, make_only, initiator_addr) {
-        const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        const ptr1 = passStringToWasm0(symbol, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len1 = WASM_VECTOR_LEN;
-        const ptr2 = passStringToWasm0(package_hash_key_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len2 = WASM_VECTOR_LEN;
-        var ptr3 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len3 = WASM_VECTOR_LEN;
-        const ptr4 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len4 = WASM_VECTOR_LEN;
-        var ptr5 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len5 = WASM_VECTOR_LEN;
-        const ret = wasm.cep95client_install(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, wasm, ptr3, len3, ptr4, len4, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, isLikeNone(make_only) ? 0xFFFFFF : make_only ? 1 : 0, ptr5, len5);
+    install(name, symbol, package_hash_key_name, wasm2, secret_key_pem, payment_amount, wait, make_only, initiator_addr) {
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3, ptr4, len4, ptr5, len5;
+        try {
+            ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(symbol, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(package_hash_key_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+            ptr4 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len4 = WASM_VECTOR_LEN;
+            ptr5 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len5 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr5) { wasm.__wbindgen_free(ptr5, len5 * 1, 1); }
+            if (ptr4) { wasm.__wbindgen_free(ptr4, len4 * 1, 1); }
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep95client_install(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, wasm2, ptr3, len3, ptr4, len4, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, isLikeNone(make_only) ? 0xFFFFFF : make_only ? 1 : 0, ptr5, len5);
         return ret;
     }
     /**
@@ -774,13 +886,22 @@ class CEP95Client {
      * @param {number | null} [verbosity]
      */
     constructor(rpc_url, sse_url, chain_name, verbosity) {
-        const ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
-        var ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len2 = WASM_VECTOR_LEN;
-        const ret = wasm.cep95client_new(ptr0, len0, ptr1, len1, ptr2, len2, isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        const val4 = +(isLikeNone(verbosity) ? 0xFFFFFF : verbosity);
+        let ptr0, len0, ptr1, len1, ptr2, len2;
+        try {
+            ptr0 = passStringToWasm0(rpc_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(sse_url) ? 0 : passStringToWasm0(sse_url, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = isLikeNone(chain_name) ? 0 : passStringToWasm0(chain_name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.cep95client_new(ptr0, len0, ptr1, len1, ptr2, len2, val4);
         if (ret[2]) {
             throw takeFromExternrefTable0(ret[1]);
         }
@@ -818,9 +939,10 @@ class CEP95Client {
      * @returns {Promise<string>}
      */
     putTransaction(transaction_json, wait, wait_timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms));
         const ptr0 = passStringToWasm0(transaction_json, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep95client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), isLikeNone(wait_timeout_ms) ? BigInt(0) : wait_timeout_ms);
+        const ret = wasm.cep95client_putTransaction(this.__wbg_ptr, ptr0, len0, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, !isLikeNone(wait_timeout_ms), val2);
         return ret;
     }
     /**
@@ -845,10 +967,17 @@ class CEP95Client {
      * @param {string | null} [package_hash]
      */
     setContractHash(contract_hash, package_hash) {
-        const ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(contract_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(package_hash) ? 0 : passStringToWasm0(package_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
         const ret = wasm.cep95client_setContractHash(this.__wbg_ptr, ptr0, len0, ptr1, len1);
         if (ret[1]) {
             throw takeFromExternrefTable0(ret[0]);
@@ -873,14 +1002,23 @@ class CEP95Client {
      * @returns {Promise<string>}
      */
     transferOwnership(new_owner, secret_key_pem, payment_amount, wait, make_only, initiator_addr) {
-        const ptr0 = passStringToWasm0(new_owner, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len0 = WASM_VECTOR_LEN;
-        var ptr1 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len1 = WASM_VECTOR_LEN;
-        const ptr2 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        const len2 = WASM_VECTOR_LEN;
-        var ptr3 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        var len3 = WASM_VECTOR_LEN;
+        let ptr0, len0, ptr1, len1, ptr2, len2, ptr3, len3;
+        try {
+            ptr0 = passStringToWasm0(new_owner, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(secret_key_pem) ? 0 : passStringToWasm0(secret_key_pem, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = passStringToWasm0(payment_amount, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len2 = WASM_VECTOR_LEN;
+            ptr3 = isLikeNone(initiator_addr) ? 0 : passStringToWasm0(initiator_addr, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len3 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr3) { wasm.__wbindgen_free(ptr3, len3 * 1, 1); }
+            if (ptr2) { wasm.__wbindgen_free(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
         const ret = wasm.cep95client_transferOwnership(this.__wbg_ptr, ptr0, len0, ptr1, len1, ptr2, len2, isLikeNone(wait) ? 0xFFFFFF : wait ? 1 : 0, isLikeNone(make_only) ? 0xFFFFFF : make_only ? 1 : 0, ptr3, len3);
         return ret;
     }
@@ -891,9 +1029,10 @@ class CEP95Client {
      * @returns {Promise<string>}
      */
     waitTransaction(transaction_hash, timeout_ms) {
+        const val2 = BigInt.asIntN(64, (isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms));
         const ptr0 = passStringToWasm0(transaction_hash, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
-        const ret = wasm.cep95client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), isLikeNone(timeout_ms) ? BigInt(0) : timeout_ms);
+        const ret = wasm.cep95client_waitTransaction(this.__wbg_ptr, ptr0, len0, !isLikeNone(timeout_ms), val2);
         return ret;
     }
 }
@@ -1128,150 +1267,161 @@ exports.supportedCeps = supportedCeps;
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
-        __wbg___wbindgen_debug_string_a57024b9c6e4a48b: function(arg0, arg1) {
+        __wbg_Error_208446807d0d1e30: function(arg0, arg1) {
+            const ret = Error(getStringFromWasm0(arg0, arg1));
+            return ret;
+        },
+        __wbg___wbindgen_debug_string_f249a2a76caa9a55: function(arg0, arg1) {
             const ret = debugString(arg1);
             const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             const len1 = WASM_VECTOR_LEN;
-            getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
-            getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
         },
-        __wbg___wbindgen_is_function_5e4570eb24ffa122: function(arg0) {
+        __wbg___wbindgen_is_function_741ff2bb612836f5: function(arg0) {
             const ret = typeof(arg0) === 'function';
             return ret;
         },
-        __wbg___wbindgen_is_object_a2790eb24c211ea0: function(arg0) {
+        __wbg___wbindgen_is_object_8b968c3ab8e96595: function(arg0) {
             const val = arg0;
             const ret = typeof(val) === 'object' && val !== null;
             return ret;
         },
-        __wbg___wbindgen_is_string_e6f02f0ea5f20a32: function(arg0) {
+        __wbg___wbindgen_is_string_fc456fee5d3317de: function(arg0) {
             const ret = typeof(arg0) === 'string';
             return ret;
         },
-        __wbg___wbindgen_is_undefined_6cff064c44e0d823: function(arg0) {
+        __wbg___wbindgen_is_undefined_be5b34249ff1fc15: function(arg0) {
             const ret = arg0 === undefined;
             return ret;
         },
-        __wbg___wbindgen_string_get_d154f1e671052120: function(arg0, arg1) {
+        __wbg___wbindgen_string_get_7ce8eee7fd327545: function(arg0, arg1) {
             const obj = arg1;
             const ret = typeof(obj) === 'string' ? obj : undefined;
             var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             var len1 = WASM_VECTOR_LEN;
-            getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
-            getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
         },
-        __wbg___wbindgen_throw_bb96b2010945f0bc: function(arg0, arg1) {
+        __wbg___wbindgen_throw_4c88d8bf264fd984: function(arg0, arg1) {
             throw new Error(getStringFromWasm0(arg0, arg1));
         },
-        __wbg__wbg_cb_unref_be22cc64ae6946a0: function(arg0) {
+        __wbg__wbg_cb_unref_09736879a3f67559: function(arg0) {
             arg0._wbg_cb_unref();
         },
-        __wbg_abort_d8615b5857e112b3: function(arg0) {
+        __wbg_abort_d3b62653236ec492: function(arg0, arg1) {
+            arg0.abort(arg1);
+        },
+        __wbg_abort_f8d1589eb0c65ee2: function(arg0) {
             arg0.abort();
         },
-        __wbg_append_acad6a3f39a3e778: function() { return handleError(function (arg0, arg1, arg2, arg3, arg4) {
+        __wbg_append_ba9a4dc30a0323fd: function() { return handleError(function (arg0, arg1, arg2, arg3, arg4) {
             arg0.append(getStringFromWasm0(arg1, arg2), getStringFromWasm0(arg3, arg4));
         }, arguments); },
-        __wbg_arrayBuffer_16433f17fbd74397: function() { return handleError(function (arg0) {
+        __wbg_arrayBuffer_2c99a9ba14ba536c: function() { return handleError(function (arg0) {
             const ret = arg0.arrayBuffer();
             return ret;
         }, arguments); },
-        __wbg_body_eb2e7e7701fa47ae: function(arg0) {
+        __wbg_body_0da01a9a056907d8: function(arg0) {
             const ret = arg0.body;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_buffer_78291c0e094ccf99: function(arg0) {
+        __wbg_buffer_aca05a93c046db1a: function(arg0) {
             const ret = arg0.buffer;
             return ret;
         },
-        __wbg_byobRequest_f8b1c89429b77545: function(arg0) {
+        __wbg_byobRequest_18280c78e462544c: function(arg0) {
             const ret = arg0.byobRequest;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_byteLength_336bc7d303511ba0: function(arg0) {
+        __wbg_byteLength_c5f3c188d5252e5b: function(arg0) {
             const ret = arg0.byteLength;
             return ret;
         },
-        __wbg_byteOffset_2b1d5b10453ce198: function(arg0) {
+        __wbg_byteOffset_63cdc7b38f33a45e: function(arg0) {
             const ret = arg0.byteOffset;
             return ret;
         },
-        __wbg_call_1c5886ab9c57d1c7: function() { return handleError(function (arg0, arg1) {
-            const ret = arg0.call(arg1);
-            return ret;
-        }, arguments); },
-        __wbg_call_35dba3c747ad7521: function() { return handleError(function (arg0, arg1, arg2) {
+        __wbg_call_a410eb4b59ed5965: function() { return handleError(function (arg0, arg1, arg2) {
             const ret = arg0.call(arg1, arg2);
             return ret;
         }, arguments); },
-        __wbg_cancel_9610ed0dbe990e64: function(arg0) {
+        __wbg_cancel_b195250778e9d8e7: function(arg0) {
             const ret = arg0.cancel();
             return ret;
         },
-        __wbg_catch_8094577c3f159ad5: function(arg0, arg1) {
+        __wbg_catch_fd4c7ea14fde9d83: function(arg0, arg1) {
             const ret = arg0.catch(arg1);
             return ret;
         },
-        __wbg_close_72f69f5f2de2bc73: function() { return handleError(function (arg0) {
+        __wbg_clearTimeout_1daad5c6ee4fcd3b: function(arg0) {
+            const ret = clearTimeout(arg0);
+            return ret;
+        },
+        __wbg_close_294d3f727cb7a844: function() { return handleError(function (arg0) {
             arg0.close();
         }, arguments); },
-        __wbg_close_97cdb44c3a7878f6: function() { return handleError(function (arg0) {
+        __wbg_close_bf94aa7e38b9a94b: function() { return handleError(function (arg0) {
             arg0.close();
         }, arguments); },
-        __wbg_crypto_0a92367f02a93895: function(arg0) {
+        __wbg_crypto_23f565a907d30078: function(arg0) {
             const ret = arg0.crypto;
             return ret;
         },
-        __wbg_done_669171204c3dcae2: function(arg0) {
+        __wbg_done_57e08d0be6e30c02: function(arg0) {
             const ret = arg0.done;
             return ret;
         },
-        __wbg_enqueue_7d68a21eda78e72f: function() { return handleError(function (arg0, arg1) {
+        __wbg_enqueue_c11626eae1c54509: function() { return handleError(function (arg0, arg1) {
             arg0.enqueue(arg1);
         }, arguments); },
-        __wbg_fetch_a67ca327c76f7fd9: function(arg0) {
-            const ret = fetch(arg0);
+        __wbg_entries_fb0b3ba27a6e0bf7: function(arg0) {
+            const ret = arg0.entries();
             return ret;
         },
-        __wbg_fetch_d752d93f5b259503: function(arg0, arg1) {
+        __wbg_fetch_41d29a2b2428e0c7: function(arg0, arg1) {
             const ret = arg0.fetch(arg1);
             return ret;
         },
-        __wbg_getRandomValues_a608c4436c19407a: function() { return handleError(function (arg0, arg1) {
+        __wbg_fetch_7a37768ab67c5bd8: function(arg0) {
+            const ret = fetch(arg0);
+            return ret;
+        },
+        __wbg_getRandomValues_2dd18d196cda08aa: function() { return handleError(function (arg0, arg1) {
             globalThis.crypto.getRandomValues(getArrayU8FromWasm0(arg0, arg1));
         }, arguments); },
-        __wbg_getRandomValues_d3f1739dc62f980a: function() { return handleError(function (arg0, arg1) {
+        __wbg_getRandomValues_d2908e0b99612b91: function() { return handleError(function (arg0, arg1) {
             arg0.getRandomValues(arg1);
         }, arguments); },
-        __wbg_getReader_b4b1868fbca77dbe: function() { return handleError(function (arg0) {
+        __wbg_getReader_6912875434814e8c: function() { return handleError(function (arg0) {
             const ret = arg0.getReader();
             return ret;
         }, arguments); },
-        __wbg_getTime_63fb0332e6c4ec17: function(arg0) {
+        __wbg_getTime_edc91481cbc4cd78: function(arg0) {
             const ret = arg0.getTime();
             return ret;
         },
-        __wbg_get_d173c0308df22d37: function() { return handleError(function (arg0, arg1) {
-            const ret = Reflect.get(arg0, arg1);
+        __wbg_get_d7176cfb76d71114: function(arg0, arg1) {
+            const ret = arg0[arg1 >>> 0];
             return ret;
-        }, arguments); },
-        __wbg_get_done_ce5b5691b59c07f2: function(arg0) {
+        },
+        __wbg_get_done_3bf2b4a34e149301: function(arg0) {
             const ret = arg0.done;
             return isLikeNone(ret) ? 0xFFFFFF : ret ? 1 : 0;
         },
-        __wbg_get_value_58309ba057b715e1: function(arg0) {
+        __wbg_get_value_9454480da7066d61: function(arg0) {
             const ret = arg0.value;
             return ret;
         },
-        __wbg_has_b3a6e6d0d28295fa: function() { return handleError(function (arg0, arg1) {
+        __wbg_has_2c4d5cf25ec8c1cf: function() { return handleError(function (arg0, arg1) {
             const ret = Reflect.has(arg0, arg1);
             return ret;
         }, arguments); },
-        __wbg_headers_92567b07014384b9: function(arg0) {
+        __wbg_headers_5fc0106c076eb731: function(arg0) {
             const ret = arg0.headers;
             return ret;
         },
-        __wbg_instanceof_Response_8f49efbd4bfd76d6: function(arg0) {
+        __wbg_instanceof_Response_5b0b4f7f1daeae51: function(arg0) {
             let result;
             try {
                 result = arg0 instanceof Response;
@@ -1281,54 +1431,54 @@ function __wbg_get_imports() {
             const ret = result;
             return ret;
         },
-        __wbg_iterator_5cebbb86e33c6dd6: function() {
-            const ret = Symbol.iterator;
+        __wbg_isArray_bcf1376d0d732d08: function(arg0) {
+            const ret = Array.isArray(arg0);
             return ret;
         },
-        __wbg_length_36bd29c6848c2144: function(arg0) {
+        __wbg_length_186163212ffe79c3: function(arg0) {
             const ret = arg0.length;
             return ret;
         },
-        __wbg_msCrypto_bcce18ddb1ca6c2d: function(arg0) {
+        __wbg_msCrypto_d5f06fad6bf1409b: function(arg0) {
             const ret = arg0.msCrypto;
             return ret;
         },
-        __wbg_new_0_f117d868b403dc07: function() {
+        __wbg_new_0_36d738a0c8cfac43: function() {
             const ret = new Date();
             return ret;
         },
-        __wbg_new_358857d90afd5a2d: function(arg0, arg1) {
-            const ret = new Error(getStringFromWasm0(arg0, arg1));
-            return ret;
-        },
-        __wbg_new_77cc4f4f472aeb81: function(arg0) {
+        __wbg_new_13de428334042d26: function(arg0) {
             const ret = new Uint8Array(arg0);
             return ret;
         },
-        __wbg_new_95039e162b0c4466: function() { return handleError(function () {
+        __wbg_new_277c27c26f94cbc2: function() { return handleError(function () {
             const ret = new Headers();
             return ret;
         }, arguments); },
-        __wbg_new_ebe3e0f6837f0879: function() {
-            const ret = new Object();
-            return ret;
-        },
-        __wbg_new_f5712de39c931ddf: function() { return handleError(function () {
+        __wbg_new_5f28518387ad0e34: function() { return handleError(function () {
             const ret = new AbortController();
             return ret;
         }, arguments); },
-        __wbg_new_from_slice_3eea173078478cfe: function(arg0, arg1) {
+        __wbg_new_787b9fb330d55d78: function(arg0, arg1) {
+            const ret = new Error(getStringFromWasm0(arg0, arg1));
+            return ret;
+        },
+        __wbg_new_cd4348290afae586: function() {
+            const ret = new Object();
+            return ret;
+        },
+        __wbg_new_from_slice_b8daf545a41c6aa0: function(arg0, arg1) {
             const ret = new Uint8Array(getArrayU8FromWasm0(arg0, arg1));
             return ret;
         },
-        __wbg_new_typed_cceaf62d8d95e9f2: function(arg0, arg1) {
+        __wbg_new_typed_e09da9dae6ee5935: function(arg0, arg1) {
             try {
                 var state0 = {a: arg0, b: arg1};
                 var cb0 = (arg0, arg1) => {
                     const a = state0.a;
                     state0.a = 0;
                     try {
-                        return wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined_______true_(a, state0.b, arg0, arg1);
+                        return wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined_______true_(a, state0.b, arg0, arg1);
                     } finally {
                         state0.a = a;
                     }
@@ -1339,187 +1489,200 @@ function __wbg_get_imports() {
                 state0.a = 0;
             }
         },
-        __wbg_new_with_byte_offset_and_length_ff6e927f8d72f0c3: function(arg0, arg1, arg2) {
+        __wbg_new_with_byte_offset_and_length_3cd32055a417f095: function(arg0, arg1, arg2) {
             const ret = new Uint8Array(arg0, arg1 >>> 0, arg2 >>> 0);
             return ret;
         },
-        __wbg_new_with_length_3ffc1c56427c525c: function(arg0) {
+        __wbg_new_with_length_01b143a7e5dd5a3e: function(arg0) {
             const ret = new Uint8Array(arg0 >>> 0);
             return ret;
         },
-        __wbg_new_with_str_and_init_5a37d576dec75a86: function() { return handleError(function (arg0, arg1, arg2) {
+        __wbg_new_with_str_and_init_d9f6b5611184e16b: function() { return handleError(function (arg0, arg1, arg2) {
             const ret = new Request(getStringFromWasm0(arg0, arg1), arg2);
             return ret;
         }, arguments); },
-        __wbg_next_42cf16ee0dafc9e2: function() { return handleError(function (arg0) {
+        __wbg_next_af5ac6a08bb0a717: function() { return handleError(function (arg0) {
             const ret = arg0.next();
             return ret;
         }, arguments); },
-        __wbg_next_8f26b64fa5e9f64b: function(arg0) {
-            const ret = arg0.next;
-            return ret;
-        },
-        __wbg_node_8ae12470cbc10fa7: function(arg0) {
+        __wbg_node_86166ff8ce1f2002: function(arg0) {
             const ret = arg0.node;
             return ret;
         },
-        __wbg_parse_1cc93481b0865939: function() { return handleError(function (arg0, arg1) {
+        __wbg_parse_c3f72b5a24f83c01: function() { return handleError(function (arg0, arg1) {
             const ret = JSON.parse(getStringFromWasm0(arg0, arg1));
             return ret;
         }, arguments); },
-        __wbg_process_c9cfbc1e2919260e: function(arg0) {
+        __wbg_process_91f425a63f58e399: function(arg0) {
             const ret = arg0.process;
             return ret;
         },
-        __wbg_prototypesetcall_de8e0d9553586985: function(arg0, arg1, arg2) {
+        __wbg_prototypesetcall_13162965d1fe7aa3: function(arg0, arg1, arg2) {
             Uint8Array.prototype.set.call(getArrayU8FromWasm0(arg0, arg1), arg2);
         },
-        __wbg_queueMicrotask_ac694eae12e92dfb: function(arg0) {
-            queueMicrotask(arg0);
-        },
-        __wbg_queueMicrotask_be5fe34a8f4cad4d: function(arg0) {
+        __wbg_queueMicrotask_1e8503a8a690f0a3: function(arg0) {
             const ret = arg0.queueMicrotask;
             return ret;
         },
-        __wbg_randomFillSync_143a36904a882f2a: function() { return handleError(function (arg0, arg1) {
+        __wbg_queueMicrotask_4a1a4d8dd332373b: function(arg0) {
+            queueMicrotask(arg0);
+        },
+        __wbg_randomFillSync_34b023059e3363de: function() { return handleError(function (arg0, arg1) {
             arg0.randomFillSync(arg1);
         }, arguments); },
-        __wbg_read_ae34ffedeb11f034: function(arg0) {
+        __wbg_read_e3bea75dace70752: function(arg0) {
             const ret = arg0.read();
             return ret;
         },
-        __wbg_releaseLock_f38d2d1c08212a8a: function(arg0) {
+        __wbg_releaseLock_eddf1401c763f0b9: function(arg0) {
             arg0.releaseLock();
         },
-        __wbg_require_def5a4782aa802ec: function() { return handleError(function () {
+        __wbg_require_9a7d8cc2e1d275c0: function() { return handleError(function () {
             const ret = module.require;
             return ret;
         }, arguments); },
-        __wbg_resolve_020f95d838c6ef25: function(arg0) {
+        __wbg_resolve_dbf78ab4942478b0: function(arg0) {
             const ret = Promise.resolve(arg0);
             return ret;
         },
-        __wbg_respond_f88cbcebace42068: function() { return handleError(function (arg0, arg1) {
+        __wbg_respond_d97c023ee981d1f5: function() { return handleError(function (arg0, arg1) {
             arg0.respond(arg1 >>> 0);
         }, arguments); },
-        __wbg_set_b9b5b5cb7b495037: function(arg0, arg1, arg2) {
-            arg0.set(getArrayU8FromWasm0(arg1, arg2));
+        __wbg_setTimeout_b4a9096784635514: function(arg0, arg1) {
+            const ret = setTimeout(arg0, arg1);
+            return ret;
         },
-        __wbg_set_body_f301b68bff45f419: function(arg0, arg1) {
+        __wbg_set_body_877d5251e78ca815: function(arg0, arg1) {
             arg0.body = arg1;
         },
-        __wbg_set_credentials_d7f3b810cbf191e1: function(arg0, arg1) {
+        __wbg_set_cache_7a23201e29cbd632: function(arg0, arg1) {
+            arg0.cache = __wbindgen_enum_RequestCache[arg1];
+        },
+        __wbg_set_credentials_bb5277b4006149d4: function(arg0, arg1) {
             arg0.credentials = __wbindgen_enum_RequestCredentials[arg1];
         },
-        __wbg_set_headers_805555608daf7f2a: function(arg0, arg1) {
+        __wbg_set_feb3714f475485ba: function(arg0, arg1, arg2) {
+            arg0.set(getArrayU8FromWasm0(arg1, arg2));
+        },
+        __wbg_set_headers_6d75a7df4eb22716: function(arg0, arg1) {
             arg0.headers = arg1;
         },
-        __wbg_set_method_cf2b992b9a610bc3: function(arg0, arg1, arg2) {
+        __wbg_set_method_639e69af35614d36: function(arg0, arg1, arg2) {
             arg0.method = getStringFromWasm0(arg1, arg2);
         },
-        __wbg_set_mode_d6479dfd6696c8d3: function(arg0, arg1) {
+        __wbg_set_mode_07e051ad8b4e2126: function(arg0, arg1) {
             arg0.mode = __wbindgen_enum_RequestMode[arg1];
         },
-        __wbg_set_signal_115b9e9423652e66: function(arg0, arg1) {
+        __wbg_set_referrer_413a47ffe5e2e157: function(arg0, arg1, arg2) {
+            arg0.referrer = getStringFromWasm0(arg1, arg2);
+        },
+        __wbg_set_referrer_policy_f3e837a21403cf06: function(arg0, arg1) {
+            arg0.referrerPolicy = __wbindgen_enum_ReferrerPolicy[arg1];
+        },
+        __wbg_set_signal_0b2eee78907e5ba7: function(arg0, arg1) {
             arg0.signal = arg1;
         },
-        __wbg_signal_58449b7eb331d1be: function(arg0) {
+        __wbg_signal_fac908876f45725d: function(arg0) {
             const ret = arg0.signal;
             return ret;
         },
-        __wbg_static_accessor_GLOBAL_THIS_466428f93b4eaa76: function() {
-            const ret = typeof globalThis === 'undefined' ? null : globalThis;
+        __wbg_static_accessor_GLOBAL_THIS_003ee833af9699fc: function() {
+            const ret = typeof globalThis === 'undefined' ? undefined : globalThis;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_static_accessor_GLOBAL_c7aea38d4de089bc: function() {
-            const ret = typeof global === 'undefined' ? null : global;
+        __wbg_static_accessor_GLOBAL_e4293fb22cbe77da: function() {
+            const ret = typeof global === 'undefined' ? undefined : global;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_static_accessor_SELF_42d4fae05e59267a: function() {
-            const ret = typeof self === 'undefined' ? null : self;
+        __wbg_static_accessor_SELF_53bb20457401453d: function() {
+            const ret = typeof self === 'undefined' ? undefined : self;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_static_accessor_WINDOW_e0db14a0eba6a812: function() {
-            const ret = typeof window === 'undefined' ? null : window;
+        __wbg_static_accessor_WINDOW_b5e0810bfecb7feb: function() {
+            const ret = typeof window === 'undefined' ? undefined : window;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbg_status_b0de02a07fd7d927: function(arg0) {
+        __wbg_status_cb85b6c8d1769fa1: function(arg0) {
             const ret = arg0.status;
             return ret;
         },
-        __wbg_stringify_f93a4ebae9231922: function() { return handleError(function (arg0) {
+        __wbg_stringify_0a0fbf2ef722380a: function() { return handleError(function (arg0) {
             const ret = JSON.stringify(arg0);
             return ret;
         }, arguments); },
-        __wbg_subarray_a4cc58201c7359fd: function(arg0, arg1, arg2) {
+        __wbg_subarray_58f388a9247ac0bb: function(arg0, arg1, arg2) {
             const ret = arg0.subarray(arg1 >>> 0, arg2 >>> 0);
             return ret;
         },
-        __wbg_then_7026b513a94278a8: function(arg0, arg1) {
-            const ret = arg0.then(arg1);
-            return ret;
-        },
-        __wbg_then_72819b8d4e081fb5: function(arg0, arg1, arg2) {
+        __wbg_then_656f253a5dd7d8ea: function(arg0, arg1, arg2) {
             const ret = arg0.then(arg1, arg2);
             return ret;
         },
-        __wbg_url_82c95d5d2e2ba977: function(arg0, arg1) {
+        __wbg_then_e3f7f2d365708be8: function(arg0, arg1) {
+            const ret = arg0.then(arg1);
+            return ret;
+        },
+        __wbg_url_9fadea28ec624f1d: function(arg0, arg1) {
             const ret = arg1.url;
             const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
             const len1 = WASM_VECTOR_LEN;
-            getDataViewMemory0().setInt32(arg0 + 4 * 1, len1, true);
-            getDataViewMemory0().setInt32(arg0 + 4 * 0, ptr1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
+            getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
         },
-        __wbg_value_1e2369fab29b420e: function(arg0) {
+        __wbg_value_e0f328965e184931: function(arg0) {
             const ret = arg0.value;
             return ret;
         },
-        __wbg_versions_a8a74c7ca68bfe73: function(arg0) {
+        __wbg_versions_6e128a981b0df859: function(arg0) {
             const ret = arg0.versions;
             return ret;
         },
-        __wbg_view_7685fe4b2845c5b6: function(arg0) {
+        __wbg_view_3b708d3bdaf3fc96: function(arg0) {
             const ret = arg0.view;
             return isLikeNone(ret) ? 0 : addToExternrefTable0(ret);
         },
-        __wbindgen_cast_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1180, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue__core_7a2330d63e03cc2c___result__Result_____wasm_bindgen_fcdb2a1b1112ab01___JsError___true_);
+        __wbindgen_generic_0000000000000001: function(arg0, arg1) {
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 1205, ret: Result(Unit), inner_ret: Some(Result(Unit)) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue__core_ce05e33763ada8c7___result__Result_____wasm_bindgen_70807bbc44e221b___JsError___true_);
             return ret;
         },
-        __wbindgen_cast_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 734, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue______true_);
+        __wbindgen_generic_0000000000000002: function(arg0, arg1) {
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [Externref], shim_idx: 747, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue______true_);
             return ret;
         },
-        __wbindgen_cast_0000000000000003: function(arg0) {
+        __wbindgen_generic_0000000000000003: function(arg0, arg1) {
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [], shim_idx: 710, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_70807bbc44e221b___convert__closures_____invoke_______true_);
+            return ret;
+        },
+        __wbindgen_generic_0000000000000004: function(arg0) {
             // Cast intrinsic for `F64 -> Externref`.
             const ret = arg0;
             return ret;
         },
-        __wbindgen_cast_0000000000000004: function(arg0, arg1) {
+        __wbindgen_generic_0000000000000005: function(arg0, arg1) {
             // Cast intrinsic for `Ref(Slice(U8)) -> NamedExternref("Uint8Array")`.
             const ret = getArrayU8FromWasm0(arg0, arg1);
             return ret;
         },
-        __wbindgen_cast_0000000000000005: function(arg0, arg1) {
+        __wbindgen_generic_0000000000000006: function(arg0, arg1) {
             // Cast intrinsic for `Ref(String) -> Externref`.
             const ret = getStringFromWasm0(arg0, arg1);
             return ret;
         },
-        __wbindgen_cast_0000000000000006: function(arg0) {
+        __wbindgen_generic_0000000000000007: function(arg0) {
             // Cast intrinsic for `U64 -> Externref`.
             const ret = BigInt.asUintN(64, arg0);
             return ret;
         },
         __wbindgen_init_externref_table: function() {
             const table = wasm.__wbindgen_externrefs;
-            const offset = table.grow(4);
             table.set(0, undefined);
-            table.set(offset + 0, undefined);
-            table.set(offset + 1, null);
-            table.set(offset + 2, true);
-            table.set(offset + 3, false);
+            table.set(1024, undefined);
+            table.set(1025, null);
+            table.set(1026, true);
+            table.set(1027, false);
         },
     };
     return {
@@ -1528,23 +1691,33 @@ function __wbg_get_imports() {
     };
 }
 
-function wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue______true_(arg0, arg1, arg2) {
-    wasm.wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue______true_(arg0, arg1, arg2);
+function wasm_bindgen_70807bbc44e221b___convert__closures_____invoke_______true_(arg0, arg1) {
+    wasm.wasm_bindgen_70807bbc44e221b___convert__closures_____invoke_______true_(arg0, arg1);
 }
 
-function wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue__core_7a2330d63e03cc2c___result__Result_____wasm_bindgen_fcdb2a1b1112ab01___JsError___true_(arg0, arg1, arg2) {
-    const ret = wasm.wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___wasm_bindgen_fcdb2a1b1112ab01___JsValue__core_7a2330d63e03cc2c___result__Result_____wasm_bindgen_fcdb2a1b1112ab01___JsError___true_(arg0, arg1, arg2);
+function wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue______true_(arg0, arg1, arg2) {
+    wasm.wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue______true_(arg0, arg1, arg2);
+}
+
+function wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue__core_ce05e33763ada8c7___result__Result_____wasm_bindgen_70807bbc44e221b___JsError___true_(arg0, arg1, arg2) {
+    const ret = wasm.wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___wasm_bindgen_70807bbc44e221b___JsValue__core_ce05e33763ada8c7___result__Result_____wasm_bindgen_70807bbc44e221b___JsError___true_(arg0, arg1, arg2);
     if (ret[1]) {
         throw takeFromExternrefTable0(ret[0]);
     }
 }
 
-function wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined_______true_(arg0, arg1, arg2, arg3) {
-    wasm.wasm_bindgen_fcdb2a1b1112ab01___convert__closures_____invoke___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined___js_sys_1be2f9119c9634b3___Function_fn_wasm_bindgen_fcdb2a1b1112ab01___JsValue_____wasm_bindgen_fcdb2a1b1112ab01___sys__Undefined_______true_(arg0, arg1, arg2, arg3);
+function wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined_______true_(arg0, arg1, arg2, arg3) {
+    wasm.wasm_bindgen_70807bbc44e221b___convert__closures_____invoke___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined___js_sys_b58d963eaa9ea4be___Function_fn_wasm_bindgen_70807bbc44e221b___JsValue_____wasm_bindgen_70807bbc44e221b___sys__Undefined_______true_(arg0, arg1, arg2, arg3);
 }
 
 
 const __wbindgen_enum_ReadableStreamType = ["bytes"];
+
+
+const __wbindgen_enum_ReferrerPolicy = ["", "no-referrer", "no-referrer-when-downgrade", "origin", "origin-when-cross-origin", "unsafe-url", "same-origin", "strict-origin", "strict-origin-when-cross-origin"];
+
+
+const __wbindgen_enum_RequestCache = ["default", "no-store", "reload", "no-cache", "force-cache", "only-if-cached"];
 
 
 const __wbindgen_enum_RequestCredentials = ["omit", "same-origin", "include"];
@@ -1584,68 +1757,61 @@ const CLOSURE_DTORS = (typeof FinalizationRegistry === 'undefined')
     : new FinalizationRegistry(state => wasm.__wbindgen_destroy_closure(state.a, state.b));
 
 function debugString(val) {
-    // primitive types
-    const type = typeof val;
-    if (type == 'number' || type == 'boolean' || val == null) {
-        return  `${val}`;
-    }
-    if (type == 'string') {
-        return `"${val}"`;
-    }
-    if (type == 'symbol') {
-        const description = val.description;
-        if (description == null) {
-            return 'Symbol';
-        } else {
-            return `Symbol(${description})`;
+    switch (typeof val) {
+        // primitive types
+        case 'number':
+        case 'boolean':
+        case 'undefined':
+        return `${val}`;
+        case 'string':
+        return JSON.stringify(val);
+        case 'bigint':
+        return `${val}n`;
+        case 'symbol':
+        return val.description !== undefined
+            ? `Symbol(${val.description})`
+            : 'Symbol';
+        case 'function':
+        return typeof val.name === 'string' && val.name !== ''
+            ? `Function(${val.name})`
+            : 'Function';
+        case 'object': {
+            if (val === null) {
+                return 'null';
+            }
+            // objects
+            if (Array.isArray(val)) {
+                return '[' + Array.from(val, debugString).join(', ') + ']';
+            }
+            // errors
+            if (val instanceof Error) {
+                return `${val.name}: ${val.message}\n${val.stack}`;
+            }
+
+            const toStringOutput = toString.call(val);
+            // Test for built-in
+            const className = /\[object ([^\]]+)\]/.exec(toStringOutput)?.[1];
+
+            // Failed to match the standard '[object ClassName]'
+            if (className === undefined) {
+                return toStringOutput;
+            }
+            if (className === 'Object') {
+                // we're a user defined class or Object
+                // JSON.stringify avoids problems with cycles, and is generally much
+                // easier than looping through ownProperties of `val`.
+                try {
+                    return 'Object(' + JSON.stringify(val) + ')';
+                } catch (_) {
+                    return 'Object';
+                }
+            }
+            // TODO we could test for more things here, like `Set`s and `Map`s.
+            return className;
         }
+        // Per MDN: 'This list of values is exhaustive.'
+        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof#description
     }
-    if (type == 'function') {
-        const name = val.name;
-        if (typeof name == 'string' && name.length > 0) {
-            return `Function(${name})`;
-        } else {
-            return 'Function';
-        }
-    }
-    // objects
-    if (Array.isArray(val)) {
-        const length = val.length;
-        let debug = '[';
-        if (length > 0) {
-            debug += debugString(val[0]);
-        }
-        for(let i = 1; i < length; i++) {
-            debug += ', ' + debugString(val[i]);
-        }
-        debug += ']';
-        return debug;
-    }
-    // Test for built-in
-    const builtInMatches = /\[object ([^\]]+)\]/.exec(toString.call(val));
-    let className;
-    if (builtInMatches && builtInMatches.length > 1) {
-        className = builtInMatches[1];
-    } else {
-        // Failed to match the standard '[object ClassName]'
-        return toString.call(val);
-    }
-    if (className == 'Object') {
-        // we're a user defined class or Object
-        // JSON.stringify avoids problems with cycles, and is generally much
-        // easier than looping through ownProperties of `val`.
-        try {
-            return 'Object(' + JSON.stringify(val) + ')';
-        } catch (_) {
-            return 'Object';
-        }
-    }
-    // errors
-    if (val instanceof Error) {
-        return `${val.name}: ${val.message}\n${val.stack}`;
-    }
-    // TODO we could test for more things here, like `Set`s and `Map`s.
-    return className;
 }
 
 function getArrayU8FromWasm0(ptr, len) {
@@ -1662,7 +1828,8 @@ function getDataViewMemory0() {
 }
 
 function getStringFromWasm0(ptr, len) {
-    return decodeText(ptr >>> 0, len);
+    ptr = ptr >>> 0;
+    return decodeText(getUint8ArrayMemory0().subarray(ptr, ptr + len));
 }
 
 let cachedUint8ArrayMemory0 = null;
@@ -1767,10 +1934,10 @@ function takeFromExternrefTable0(idx) {
     return value;
 }
 
-let cachedTextDecoder = new TextDecoder('utf-8', { ignoreBOM: true, fatal: true });
+let cachedTextDecoder = new TextDecoder('utf-8', { ignoreBOM: true });
 cachedTextDecoder.decode();
-function decodeText(ptr, len) {
-    return cachedTextDecoder.decode(getUint8ArrayMemory0().subarray(ptr, ptr + len));
+function decodeText(bytes) {
+    return cachedTextDecoder.decode(bytes);
 }
 
 const cachedTextEncoder = new TextEncoder();

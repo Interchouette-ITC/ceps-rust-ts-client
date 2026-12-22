@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Rust stable (edition 2021)
-- Network access for Cargo to fetch [`casper-rust-wasm-sdk`](https://github.com/casper-ecosystem/casper-rust-wasm-sdk) (git dep on branch `dev`; see [sdk.md](sdk.md))
+- Network access for Cargo to fetch [`casper-rust-wasm-sdk`](https://github.com/casper-ecosystem/casper-rust-wasm-sdk) (git dep on branch `2.2.4`; see [sdk.md](sdk.md))
 - Optional: local Casper NCTL `dev` for live install/query
 - Optional: `wasm-pack` + `wasm-opt` (Binaryen) on `PATH` for `make pack`
 
