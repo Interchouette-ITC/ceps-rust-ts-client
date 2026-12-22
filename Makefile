@@ -26,6 +26,15 @@ WEB_OUT_DIR := pkg
 NODEJS_OUT_DIR := pkg-nodejs
 WASM_DIR := $(ROOT)/tests/wasm
 
+# Pin current Binaryen so wasm-pack does not fall back to its vendored 117.
+# Latest GitHub release tag is version_134.a; wasm-opt --version prints 134.
+BINARYEN_TAG := version_134.a
+BINARYEN_NUM := 134
+BINARYEN_DIR := $(ROOT)/.tools/binaryen-$(BINARYEN_TAG)
+BINARYEN_BIN := $(BINARYEN_DIR)/bin
+BINARYEN_PATH_FILE := $(ROOT)/.tools/wasm-opt-bin
+WASM_PACK_PATH = PATH="$$(cat "$(BINARYEN_PATH_FILE)"):$$PATH"
+
 # Docker / GHCR image naming
 IMAGE_NAME := ceps-rust-ts-client
 MCP_IMAGE_NAME := ceps-rust-ts-client-mcp
@@ -49,7 +58,7 @@ CARGO := cargo
 	format lint clippy check-lint \
 	coverage coverage-summary coverage-html audit deny machete outdated \
 	test unit-test integration-test e2e-test examples ts-test wasm-bindgen-test \
-	pack web nodejs web-schema nodejs-schema schema-check \
+	pack web nodejs web-schema nodejs-schema schema-check ensure-binaryen \
 	run-cli \
 	release-cli-bin release-mcp-bin \
 	docker-build docker-tag docker-push-hub docker-push-ghcr-personal docker-push-ghcr-itc docker-push-ghcr docker-push \
@@ -80,7 +89,8 @@ help:
 	@echo "  ts-test            Vitest against pkg-nodejs"
 	@echo ""
 	@echo "WASM pack"
-	@echo "  pack / web / nodejs   wasm-pack release (needs wasm-opt on PATH)"
+	@echo "  ensure-binaryen       Binaryen $(BINARYEN_TAG) (wasm-opt $(BINARYEN_NUM)) on PATH or .tools"
+	@echo "  pack / web / nodejs   wasm-pack release (runs ensure-binaryen)"
 	@echo "  web-schema / nodejs-schema   schema-only wasm packs (no CEP clients)"
 	@echo ""
 	@echo "CLI / MCP"
@@ -103,6 +113,39 @@ help:
 
 prepare:
 	rustup target add wasm32-unknown-unknown
+
+ensure-binaryen:
+	@set -euo pipefail; \
+	mkdir -p "$(ROOT)/.tools"; \
+	is_pin() { "$$1" --version 2>/dev/null | grep -qE 'version[_ ]$(BINARYEN_NUM)([^0-9]|$$)'; }; \
+	if command -v wasm-opt >/dev/null 2>&1 && is_pin wasm-opt; then \
+		dirname "$$(command -v wasm-opt)" > "$(BINARYEN_PATH_FILE)"; \
+		echo "ensure-binaryen: $$(wasm-opt --version) (PATH)"; \
+		exit 0; \
+	fi; \
+	if [ -x "$(BINARYEN_BIN)/wasm-opt" ] && is_pin "$(BINARYEN_BIN)/wasm-opt"; then \
+		echo "$(BINARYEN_BIN)" > "$(BINARYEN_PATH_FILE)"; \
+		echo "ensure-binaryen: $$($(BINARYEN_BIN)/wasm-opt --version) ($(BINARYEN_BIN))"; \
+		exit 0; \
+	fi; \
+	case "$$(uname -m)" in \
+		x86_64|amd64) arch=x86_64 ;; \
+		aarch64|arm64) arch=aarch64 ;; \
+		*) echo "ensure-binaryen: unsupported arch $$(uname -m)" >&2; exit 1 ;; \
+	esac; \
+	case "$$(uname -s)" in \
+		Linux) plat=linux ;; \
+		Darwin) plat=macos ;; \
+		*) echo "ensure-binaryen: unsupported OS $$(uname -s)" >&2; exit 1 ;; \
+	esac; \
+	url="https://github.com/WebAssembly/binaryen/releases/download/$(BINARYEN_TAG)/binaryen-$(BINARYEN_TAG)-$${arch}-$${plat}.tar.gz"; \
+	echo "ensure-binaryen: downloading $$url"; \
+	rm -rf "$(BINARYEN_DIR)"; \
+	curl -fsSL "$$url" | tar -xz -C "$(ROOT)/.tools"; \
+	test -x "$(BINARYEN_BIN)/wasm-opt"; \
+	is_pin "$(BINARYEN_BIN)/wasm-opt" || { echo "ensure-binaryen: expected wasm-opt $(BINARYEN_NUM)" >&2; exit 1; }; \
+	echo "$(BINARYEN_BIN)" > "$(BINARYEN_PATH_FILE)"; \
+	echo "ensure-binaryen: $$($(BINARYEN_BIN)/wasm-opt --version)"
 
 build:
 	$(CARGO) build --workspace
@@ -222,23 +265,23 @@ schema-check: prepare
 
 pack: web nodejs
 
-web: prepare
-	cd $(WASM_CRATE) && wasm-pack build --target web --release --out-dir $(WEB_OUT_DIR) $(CURRENT_DIR)
+web: prepare ensure-binaryen
+	cd $(WASM_CRATE) && $(WASM_PACK_PATH) wasm-pack build --target web --release --out-dir $(WEB_OUT_DIR) $(CURRENT_DIR)
 	node $(WASM_CRATE)/patch-web-init.mjs $(WASM_CRATE)/$(WEB_OUT_DIR)/ceps_client_wasm.js
 	@cp -f "$(ROOT)/README.md" "$(WASM_CRATE)/$(WEB_OUT_DIR)/README.md"
 
-nodejs: prepare
-	cd $(WASM_CRATE) && wasm-pack build --target nodejs --release --out-dir $(NODEJS_OUT_DIR) $(CURRENT_DIR)
+nodejs: prepare ensure-binaryen
+	cd $(WASM_CRATE) && $(WASM_PACK_PATH) wasm-pack build --target nodejs --release --out-dir $(NODEJS_OUT_DIR) $(CURRENT_DIR)
 	@cp -f "$(ROOT)/README.md" "$(WASM_CRATE)/$(NODEJS_OUT_DIR)/README.md"
 
-web-schema: prepare
-	cd $(WASM_CRATE) && wasm-pack build --target web --release --out-dir pkg-schema \
+web-schema: prepare ensure-binaryen
+	cd $(WASM_CRATE) && $(WASM_PACK_PATH) wasm-pack build --target web --release --out-dir pkg-schema \
 		-- --no-default-features --features schema
 	node $(WASM_CRATE)/patch-web-init.mjs $(WASM_CRATE)/pkg-schema/ceps_client_wasm.js
 	@cp -f "$(ROOT)/README.md" "$(WASM_CRATE)/pkg-schema/README.md"
 
-nodejs-schema: prepare
-	cd $(WASM_CRATE) && wasm-pack build --target nodejs --release --out-dir pkg-nodejs-schema \
+nodejs-schema: prepare ensure-binaryen
+	cd $(WASM_CRATE) && $(WASM_PACK_PATH) wasm-pack build --target nodejs --release --out-dir pkg-nodejs-schema \
 		-- --no-default-features --features schema
 	@cp -f "$(ROOT)/README.md" "$(WASM_CRATE)/pkg-nodejs-schema/README.md"
 
@@ -270,8 +313,8 @@ ts-test:
 	@test -d $(WASM_CRATE)/$(NODEJS_OUT_DIR) || $(MAKE) nodejs
 	cd tests/ts && npm install && npm test
 
-wasm-bindgen-test: prepare
-	cd $(WASM_CRATE) && wasm-pack test --node
+wasm-bindgen-test: prepare ensure-binaryen
+	cd $(WASM_CRATE) && $(WASM_PACK_PATH) wasm-pack test --node
 
 test: unit-test integration-test
 

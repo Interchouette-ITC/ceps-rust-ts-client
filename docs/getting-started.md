@@ -5,7 +5,7 @@
 - Rust stable (edition 2021)
 - Network access for Cargo to fetch [`casper-rust-wasm-sdk`](https://github.com/casper-ecosystem/casper-rust-wasm-sdk) (git dep on branch `2.2.4`; see [sdk.md](sdk.md))
 - Optional: local Casper NCTL `dev` for live install/query
-- Optional: `wasm-pack` + `wasm-opt` (Binaryen) on `PATH` for `make pack`
+- Optional: `wasm-pack` for `make pack`. `make ensure-binaryen` uses Binaryen `version_134.a` (`wasm-opt` 134) from `PATH` or downloads it under `.tools/`
 
 ## Build and verify
 
