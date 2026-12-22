@@ -88,6 +88,9 @@ jobs:
         run: curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
         working-directory: .
 
+      - name: Ensure Binaryen wasm-opt
+        run: make ensure-binaryen
+
       - name: Resolve asset label
         id: label
         run: |

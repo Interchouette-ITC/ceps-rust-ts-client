@@ -14,6 +14,8 @@ make web      # → ceps-client-wasm/pkg (browser)
 make pack     # both
 ```
 
+Pack recipes run `make ensure-binaryen` first. That pins Binaryen `version_134.a` (`wasm-opt` 134). wasm-pack's vendored optimizer is too old for the release flags in `ceps-client-wasm/Cargo.toml`.
+
 Or download `ceps-client-wasm-nodejs-*.tgz` / `ceps-client-wasm-web-*.tgz` from a [GitHub Release](releases.md) (same idea as using a published SDK `pkg` folder).
 
 ## Bound methods (today)
